@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MediDuty">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <!-- medical cross -->
+  <path fill="#FFFFFF" d="M216 120h80a16 16 0 0 1 16 16v64h64a16 16 0 0 1 16 16v80a16 16 0 0 1-16 16h-64v64a16 16 0 0 1-16 16h-80a16 16 0 0 1-16-16v-64h-64a16 16 0 0 1-16-16v-80a16 16 0 0 1 16-16h64v-64a16 16 0 0 1 16-16z" opacity="0.18"/>
+  <!-- pulse line -->
+  <path d="M84 290h98l32-86 56 168 38-110h120" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

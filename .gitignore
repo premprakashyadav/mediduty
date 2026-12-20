@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.angular/
+out-tsc/
+android/
+ios/
+.env
+.env.*
+supabase/.temp/
+supabase/.branches/
+*.log

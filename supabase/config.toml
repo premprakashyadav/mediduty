@@ -1,0 +1,23 @@
+# Minimal Supabase CLI config - only the function settings that matter here.
+# Run `supabase init` if you want the full generated config for local development.
+
+[functions.verify-credential]
+verify_jwt = true
+
+[functions.save-payout-account]
+verify_jwt = true
+
+[functions.wallet-topup]
+verify_jwt = true
+
+# Called by browsers (signed-in users) AND by a scheduler holding the service-role key.
+# The function authorises the caller itself, so the gateway JWT check can stay on.
+[functions.process-payouts]
+verify_jwt = true
+
+# Providers cannot send a Supabase JWT; the HMAC signature check inside each function is the authentication.
+[functions.payout-webhook]
+verify_jwt = false
+
+[functions.payment-webhook]
+verify_jwt = false

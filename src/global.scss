@@ -1,0 +1,242 @@
+/* ------------------------------------------------------------------
+   MediDuty design tokens.
+   Light:  Alabaster / White / Deep Clinical Teal / Midnight Slate
+   Dark:   Obsidian Slate / Charcoal / Luminous Teal / Crisp Snow
+------------------------------------------------------------------- */
+:root {
+  --md-bg: #f8fafc;
+  --md-card: #ffffff;
+  --md-primary: #0f766e;
+  --md-primary-contrast: #ffffff;
+  --md-text: #0f172a;
+  --md-muted: #475569;
+  --md-verified: #10b981;
+  --md-surge: #f59e0b;
+  --md-danger: #dc2626;
+  --md-info: #2563eb;
+  --md-border: rgba(15, 23, 42, 0.1);
+  --md-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+
+  --ion-background-color: var(--md-bg);
+  --ion-background-color-rgb: 248, 250, 252;
+  --ion-text-color: var(--md-text);
+  --ion-text-color-rgb: 15, 23, 42;
+  --ion-color-primary: #0f766e;
+  --ion-color-primary-rgb: 15, 118, 110;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0d675f;
+  --ion-color-primary-tint: #278280;
+  --ion-color-success: #10b981;
+  --ion-color-success-rgb: 16, 185, 129;
+  --ion-color-success-contrast: #052e22;
+  --ion-color-success-contrast-rgb: 5, 46, 34;
+  --ion-color-success-shade: #0ea371;
+  --ion-color-success-tint: #28c08d;
+  --ion-color-warning: #f59e0b;
+  --ion-color-warning-rgb: 245, 158, 11;
+  --ion-color-warning-contrast: #1c1304;
+  --ion-color-warning-contrast-rgb: 28, 19, 4;
+  --ion-color-warning-shade: #d88b09;
+  --ion-color-warning-tint: #f6a823;
+  --ion-card-background: var(--md-card);
+  --ion-item-background: var(--md-card);
+  --ion-toolbar-background: var(--md-card);
+  --ion-tab-bar-background: var(--md-card);
+  --ion-font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+:root[data-theme='dark'] {
+  --md-bg: #090d16;
+  --md-card: #111827;
+  --md-primary: #14b8a6;
+  --md-primary-contrast: #04201d;
+  --md-text: #f1f5f9;
+  --md-muted: #94a3b8;
+  --md-verified: #34d399;
+  --md-surge: #fbbf24;
+  --md-danger: #f87171;
+  --md-info: #60a5fa;
+  --md-border: rgba(241, 245, 249, 0.1);
+  --md-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  --ion-background-color: var(--md-bg);
+  --ion-background-color-rgb: 9, 13, 22;
+  --ion-text-color: var(--md-text);
+  --ion-text-color-rgb: 241, 245, 249;
+  --ion-color-primary: #14b8a6;
+  --ion-color-primary-rgb: 20, 184, 166;
+  --ion-color-primary-contrast: #04201d;
+  --ion-color-primary-contrast-rgb: 4, 32, 29;
+  --ion-color-primary-shade: #12a193;
+  --ion-color-primary-tint: #2cbfae;
+  --ion-color-success: #34d399;
+  --ion-color-success-rgb: 52, 211, 153;
+  --ion-color-success-shade: #2dba87;
+  --ion-color-success-tint: #48d7a4;
+  --ion-color-warning: #fbbf24;
+  --ion-color-warning-rgb: 251, 191, 36;
+  --ion-color-warning-shade: #dda820;
+  --ion-color-warning-tint: #fbc53a;
+  --ion-card-background: var(--md-card);
+  --ion-item-background: var(--md-card);
+  --ion-toolbar-background: var(--md-card);
+  --ion-tab-bar-background: var(--md-card);
+}
+
+html,
+body {
+  background: var(--md-bg);
+  color: var(--md-text);
+}
+
+/* ------------------------------ shared UI ------------------------------ */
+.md-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.md-card {
+  background: var(--md-card);
+  border: 1px solid var(--md-border);
+  border-radius: 16px;
+  box-shadow: var(--md-shadow);
+  padding: 16px;
+}
+
+.md-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.md-stat {
+  .label {
+    color: var(--md-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+  }
+  .value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .hint {
+    color: var(--md-muted);
+    font-size: 0.75rem;
+    margin-top: 4px;
+  }
+}
+
+.md-h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 8px 0 4px;
+}
+.md-sub {
+  color: var(--md-muted);
+  margin: 0 0 16px;
+}
+.md-section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 24px 0 8px;
+}
+
+.md-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+
+  &.tone-success {
+    color: var(--md-verified);
+    background: color-mix(in srgb, var(--md-verified) 14%, transparent);
+  }
+  &.tone-info {
+    color: var(--md-info);
+    background: color-mix(in srgb, var(--md-info) 14%, transparent);
+  }
+  &.tone-warn {
+    color: var(--md-surge);
+    background: color-mix(in srgb, var(--md-surge) 16%, transparent);
+  }
+  &.tone-danger {
+    color: var(--md-danger);
+    background: color-mix(in srgb, var(--md-danger) 14%, transparent);
+  }
+  &.tone-neutral {
+    color: var(--md-muted);
+    background: color-mix(in srgb, var(--md-muted) 14%, transparent);
+  }
+}
+
+.md-banner {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  background: color-mix(in srgb, var(--md-surge) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--md-surge) 40%, transparent);
+}
+
+.md-error {
+  color: var(--md-danger);
+  font-size: 0.85rem;
+  margin: 8px 0;
+}
+.md-success {
+  color: var(--md-verified);
+  font-size: 0.85rem;
+  margin: 8px 0;
+}
+
+/* ------------------------------ auth screens ------------------------------ */
+.auth-wrap {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: radial-gradient(1200px 500px at 50% -10%, color-mix(in srgb, var(--md-primary) 22%, transparent), transparent),
+    var(--md-bg);
+}
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 16px;
+  font-weight: 800;
+  font-size: 1.5rem;
+  img {
+    width: 36px;
+    height: 36px;
+  }
+}
+.auth-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  a {
+    color: var(--md-primary);
+    text-decoration: none;
+  }
+}
+.auth-card ion-input,
+.auth-card ion-select {
+  margin-bottom: 8px;
+}

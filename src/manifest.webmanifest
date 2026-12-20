@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "MediDuty",
+  "short_name": "MediDuty",
+  "description": "Hire verified locum doctors, nurses, pharmacists, and ward boys on demand or find high-paying medical shifts with same-day payouts on MediDuty.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0F766E",
+  "theme_color": "#0F766E",
+  "categories": ["medical", "business", "productivity"],
+  "icons": [
+    { "src": "assets/icon/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
