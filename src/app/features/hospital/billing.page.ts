@@ -1,7 +1,7 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { IonButton, IonInput, IonSelect, IonSelectOption, IonSpinner } from '@ionic/angular/standalone';
+import { IonButton, IonInput, IonSelect, IonSelectOption, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 import { hospitalStatementHtml, openDocument } from '../../core/documents';
 import { HospitalShift, WalletTx } from '../../core/models';

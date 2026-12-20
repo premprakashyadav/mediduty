@@ -2,7 +2,7 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { IonButton, IonInput, IonSelect, IonSelectOption, IonSpinner } from '@ionic/angular/standalone';
+import { IonButton, IonInput, IonSelect, IonSelectOption, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 import { hospitalShiftReceiptHtml, openDocument, practitionerReceiptHtml } from '../../core/documents';
 import { Credential, HospitalShift, PractitionerShift, ReliabilityBreakdown, ROLE_LABEL, ShiftStatus, ShiftView } from '../../core/models';

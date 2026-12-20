@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { IonRefresher, IonRefresherContent, IonSpinner } from '@ionic/angular/standalone';
+import { IonRefresher, IonRefresherContent, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 import { ShiftView } from '../../core/models';
 import { ShiftService } from '../../core/shift.service';

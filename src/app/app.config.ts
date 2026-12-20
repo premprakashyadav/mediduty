@@ -3,7 +3,7 @@ import { registerLocaleData } from '@angular/common';
 import localeEnIN from '@angular/common/locales/en-IN';
 import { RouteReuseStrategy, provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
-import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
+import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 import { routes } from './app.routes';
 import { ThemeService } from './core/theme.service';
 

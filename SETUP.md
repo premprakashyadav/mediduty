@@ -1,6 +1,6 @@
 # MediDuty — manual setup (first run, ~45 minutes)
 
-You need: Node.js 20+, a free Supabase account, and (for native apps later) Android Studio / Xcode.
+You need: **Node.js 24 LTS or newer** (Capacitor 9 requires it; check with `node -v`), a free Supabase account, and (for native apps later) Android Studio / Xcode.
 Start with the MOCK providers: no Razorpay or KYC account is needed to try the whole flow.
 
 ## 1. Install
@@ -89,7 +89,7 @@ Then fix `og:url` and the canonical link in `src/index.html`, and add the domain
 ## 10. Android / iOS
 ```bash
 npm run cap:sync
-npx cap add android && npx cap add ios      # first time only
+npx cap add android && npx cap add ios      # first time only (use current Android Studio and Xcode; Capacitor 9 may need newer versions than your machine has)
 npm run cap:assets                          # icons + splash
 npx cap open android                        # or ios (macOS + Xcode only)
 ```

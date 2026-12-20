@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { IonButton, IonContent, IonInput, IonLabel, IonSegment, IonSegmentButton, IonSpinner } from '@ionic/angular/standalone';
+import { IonButton, IonContent, IonInput, IonLabel, IonSegment, IonSegmentButton, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 import { errorMessage, indianMobileValidator } from '../../core/validators';
 

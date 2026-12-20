@@ -1,7 +1,7 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IonButton, IonLabel, IonRefresher, IonRefresherContent, IonSegment, IonSegmentButton, IonSpinner } from '@ionic/angular/standalone';
+import { IonButton, IonLabel, IonRefresher, IonRefresherContent, IonSegment, IonSegmentButton, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 import { hospitalShiftReceiptHtml, openDocument } from '../../core/documents';
 import { HospitalShift, ROLE_LABEL } from '../../core/models';

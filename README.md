@@ -1,7 +1,7 @@
 # MediDuty
 
 Healthcare staffing and locum marketplace (Doctors, Nurses, Pharmacists, Ward Boys / GDAs) for Web (PWA), Android and iOS.
-Ionic 8 + Angular 18 (standalone, signals, strict TypeScript) + Capacitor 6 on Supabase.
+Ionic 9 + Angular 22 (standalone, signals, strict TypeScript 6) + Capacitor 9 on Supabase. Requires Node.js 24 or newer (Capacitor 9 CLI).
 
 Both passes are in: the foundation (auth, RBAC, credentialing, hidden-margin pricing) and operations (shift lifecycle, escrow wallet, payouts, admin tooling). See [What is built](#what-is-built), [What was verified](#what-was-verified) and [Before launch](#before-launch).
 

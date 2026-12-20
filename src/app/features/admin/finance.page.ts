@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { IonButton, IonSpinner } from '@ionic/angular/standalone';
+import { IonButton, IonSpinner } from '@ionic/angular';
 import { AdminService } from '../../core/admin.service';
 import { AdminShift } from '../../core/models';
 import { WalletService } from '../../core/operations.service';

@@ -1,7 +1,7 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IonButton, IonInput, IonSelect, IonSelectOption, IonSpinner, IonTextarea } from '@ionic/angular/standalone';
+import { IonButton, IonInput, IonSelect, IonSelectOption, IonSpinner, IonTextarea } from '@ionic/angular';
 import { AdminService } from '../../core/admin.service';
 import {
   AccountStatus, AdminShift, AdminUserRow, AuditEntry, Credential, ReliabilityBreakdown, ROLE_LABEL, SuspensionDuration, UserRole,

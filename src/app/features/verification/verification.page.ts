@@ -1,6 +1,6 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
-import { IonButton, IonInput, IonSelect, IonSelectOption, IonSpinner } from '@ionic/angular/standalone';
+import { IonButton, IonInput, IonSelect, IonSelectOption, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 import { Credential, CredentialKind, CredentialStatus, UserRole } from '../../core/models';
 import { Tone } from '../../core/payment-status';

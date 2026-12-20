@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { IonButton, IonSpinner } from '@ionic/angular/standalone';
+import { IonButton, IonSpinner } from '@ionic/angular';
 import { AdminService } from '../../core/admin.service';
 import { CredentialQueueItem, ROLE_LABEL } from '../../core/models';
 import { errorMessage } from '../../core/validators';

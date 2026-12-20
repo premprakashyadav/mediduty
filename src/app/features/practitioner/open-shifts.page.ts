@@ -1,7 +1,7 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { IonButton, IonRefresher, IonRefresherContent, IonSpinner } from '@ionic/angular/standalone';
+import { IonButton, IonRefresher, IonRefresherContent, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 import { OpenShift, ROLE_LABEL } from '../../core/models';
 import { OperationsService } from '../../core/operations.service';

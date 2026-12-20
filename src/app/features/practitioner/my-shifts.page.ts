@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { IonButton, IonRefresher, IonRefresherContent, IonSegment, IonSegmentButton, IonLabel, IonSpinner } from '@ionic/angular/standalone';
+import { IonButton, IonRefresher, IonRefresherContent, IonSegment, IonSegmentButton, IonLabel, IonSpinner } from '@ionic/angular';
 import { PractitionerShift, ROLE_LABEL } from '../../core/models';
 import { OperationsService, WalletService } from '../../core/operations.service';
 import { PRACTITIONER_PAYMENT_META, SHIFT_STATUS_META } from '../../core/payment-status';
