@@ -1,0 +1,9 @@
+{
+  "_readme": "Template for the RPACPC_ENDPOINTS secret. Remove this key, replace every REPLACE_ME with values from RPACPC's API reference (docs.rpacpc.com), and set with: supabase secrets set RPACPC_ENDPOINTS='<json on one line>'. Fields not listed use the defaults documented in rpacpc.ts.",
+  "pan": { "path": "REPLACE_ME", "okPath": "status", "okValue": "SUCCESS", "foundPath": "data.is_valid", "namePath": "data.full_name" },
+  "gstin": { "path": "REPLACE_ME", "body": { "requestId": "{{requestId}}", "consent": "{{consent}}", "consent_text": "{{consentText}}", "REPLACE_FIELD": "{{id}}" }, "namePath": "REPLACE_ME", "statusPath": "REPLACE_ME", "inactiveValues": ["Cancelled", "Suspended"] },
+  "doctor": { "path": "REPLACE_ME", "body": { "requestId": "{{requestId}}", "consent": "{{consent}}", "consent_text": "{{consentText}}", "REPLACE_FIELD": "{{registrationNumber}}", "REPLACE_COUNCIL_FIELD": "{{council}}", "REPLACE_YEAR_FIELD": "{{year}}" }, "namePath": "REPLACE_ME" },
+  "nurse": { "path": "REPLACE_ME", "body": { "requestId": "{{requestId}}", "consent": "{{consent}}", "consent_text": "{{consentText}}", "REPLACE_FIELD": "{{registrationNumber}}" }, "namePath": "REPLACE_ME" },
+  "anm_gnm": { "path": "REPLACE_ME", "body": { "requestId": "{{requestId}}", "consent": "{{consent}}", "consent_text": "{{consentText}}", "REPLACE_FIELD": "{{registrationNumber}}", "REPLACE_STATE_FIELD": "{{state}}" }, "namePath": "REPLACE_ME" },
+  "drug_license": { "path": "REPLACE_ME", "body": { "requestId": "{{requestId}}", "consent": "{{consent}}", "consent_text": "{{consentText}}", "REPLACE_FIELD": "{{registrationNumber}}" }, "namePath": "REPLACE_ME" }
+}

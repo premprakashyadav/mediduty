@@ -101,3 +101,49 @@ Add camera permission text before store submission: iOS `NSCameraUsageDescriptio
 - Point Razorpay webhooks at `https://<ref>.supabase.co/functions/v1/payment-webhook` and `.../payout-webhook`.
 - Have your CA confirm TDS (currently 0%), GST on margin (18%) and the invoice format; counsel on Aadhaar use. See README "Decisions".
 - Enable Supabase backups, and rotate any key that was ever pasted into chat or committed.
+
+---
+
+## 12. RPACPC verification (real KYC)
+
+RPACPC's API reference is shared only after you sign up, so the adapter is **configuration-driven**: you paste the paths and response fields from their docs into one secret instead of editing code.
+
+1. Request a demo and a sandbox token: https://rpacpc.com/request-demo/ . Ask for the API reference for PAN, GSTIN, Doctor (NMC/State), Nurse, ANM/GNM, Drug Licence and Aadhaar.
+2. Copy `supabase/functions/_shared/rpacpc.example.json`, replace every `REPLACE_ME` with the path, method and response field names from their docs.
+3. Set the secrets (sandbox first):
+
+```bash
+npx supabase secrets set KYC_PROVIDER=rpacpc \
+  RPACPC_BASE_URL=https://<their-base-url> \
+  RPACPC_TOKEN=<token> \
+  RPACPC_ENDPOINTS="$(cat supabase/functions/_shared/rpacpc.example.json | tr -d '\n')"
+npx supabase functions deploy verify-credential
+```
+
+4. Do NOT set `ALLOW_MOCK_KYC` in production.
+5. If RPACPC Aadhaar is DigiLocker-redirect only, the OTP screen will not fit it; the PAN, GSTIN, council and drug-licence checks work independently of Aadhaar.
+6. A missing or wrong endpoint fails loudly with a configuration error. It never marks someone verified.
+
+## 13. SMS login codes with Fast2SMS
+
+Prerequisites (India, outside this repo): DLT registration, an approved sender ID (3-6 letters), an approved OTP template, and a first ₹100 recharge (Fast2SMS refuses API use before it).
+
+Suggested template (must match the text you register on DLT exactly):
+`Your MediDuty verification code is {#var#}. Do not share it with anyone.`
+
+```bash
+npx supabase functions deploy send-sms --no-verify-jwt
+npx supabase secrets set FAST2SMS_API_KEY=<key> FAST2SMS_SENDER_ID=<sender> \
+  FAST2SMS_TEMPLATE_ID=<dlt-template-id> SEND_SMS_HOOK_SECRET='v1,whsec_...'
+```
+
+Then in the Dashboard: Authentication, Hooks, Send SMS, choose HTTPS and enter
+`https://<project-ref>.supabase.co/functions/v1/send-sms`. Generate the secret there and paste it into `SEND_SMS_HOOK_SECRET`. Also enable the Phone provider under Authentication, Providers.
+
+## 14. Public website and legal pages
+
+Home, What we offer, How it works, About, Privacy Policy and Terms are public routes (`/`, `/what-we-offer`, `/how-it-works`, `/about`, `/privacy`, `/terms`). Fill `platform.legalName`, `gstin`, `address` and the support contacts in both environment files. **The Privacy Policy and Terms are drafts.** Have a lawyer review them (bracketed items are yours to decide) before launch.
+
+## 15. Demo video
+
+`demo-video/` holds a captioned silent walkthrough (MP4), the narration script (`narration-script.md`) and subtitles (`narration.srt`). Add voice with an AI voice tool and re-time as needed.

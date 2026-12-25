@@ -45,7 +45,8 @@ type SelfServeRole = RegisterInput['role'];
               <ion-checkbox formControlName="consent" labelPlacement="end" justify="start">
                 <span style="white-space: normal; font-size: 0.8rem">
                   I consent to MediDuty processing my identity and credential documents to verify me, as described in the
-                  privacy notice (DPDP Act, 2023).
+                  <a routerLink="/privacy" target="_blank">Privacy Policy</a> (DPDP Act, 2023). By signing up you also agree to the
+                  <a routerLink="/terms" target="_blank">Terms and Conditions</a>.
                 </span>
               </ion-checkbox>
               <ion-button type="submit" expand="block" style="margin-top: 12px" [disabled]="busy() || form.invalid">

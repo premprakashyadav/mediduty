@@ -29,7 +29,7 @@ export const REQUIREMENTS: Record<Exclude<UserRole, 'ADMIN'>, Requirement[]> = {
     { kind: 'PAN', label: 'PAN', hint: 'Needed for tax compliance on payouts.', input: 'PAN' },
   ],
   PHARMACIST: [
-    { kind: 'COUNCIL_REGISTRATION', label: 'State Pharmacy Council registration', hint: 'Registration number and year.', input: 'COUNCIL' },
+    { kind: 'COUNCIL_REGISTRATION', label: 'State Pharmacy Council registration', hint: 'Council registration number and year, or choose Drug Licence and enter the licence number.', input: 'COUNCIL' },
     { kind: 'DEGREE', label: 'D.Pharm / B.Pharm / Pharm.D certificate', hint: 'Upload the certificate. Pharmacy certificates go to admin approval.', input: 'FILE' },
     { kind: 'AADHAAR', label: 'Aadhaar OTP verification', hint: 'Verified by OTP to your Aadhaar-linked mobile. We never store your Aadhaar number.', input: 'AADHAAR' },
     { kind: 'PAN', label: 'PAN', hint: 'Needed for tax compliance on payouts.', input: 'PAN' },
@@ -63,9 +63,9 @@ export function councilOptions(role: UserRole): string[] {
     case 'DOCTOR':
       return ['National Medical Commission (NMC) – Indian Medical Register', ...INDIAN_STATES.map((s) => `${s} Medical Council`)];
     case 'NURSE':
-      return ['Nurse Unique ID (NUID) – NRTS', ...INDIAN_STATES.map((s) => `${s} Nursing Council`)];
+      return ['Nurse Unique ID (NUID) – NRTS', 'ANM – Auxiliary Nurse Midwife', 'GNM – General Nursing & Midwifery', ...INDIAN_STATES.map((s) => `${s} Nursing Council`)];
     case 'PHARMACIST':
-      return INDIAN_STATES.map((s) => `${s} Pharmacy Council`);
+      return [...INDIAN_STATES.map((s) => `${s} Pharmacy Council`), 'Drug Licence (pharmacist details)'];
     default:
       return [];
   }

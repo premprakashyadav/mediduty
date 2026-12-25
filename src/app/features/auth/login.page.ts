@@ -90,6 +90,11 @@ import { errorMessage, indianMobileValidator } from '../../core/validators';
             <a routerLink="/auth/forgot-password">Forgot password?</a>
             <a routerLink="/auth/register">Create account</a>
           </div>
+          <div class="auth-links">
+            <a routerLink="/">Home</a>
+            <a routerLink="/privacy">Privacy</a>
+            <a routerLink="/terms">Terms</a>
+          </div>
         </div>
       </div>
     </ion-content>

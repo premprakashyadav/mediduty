@@ -51,6 +51,12 @@ npx cap open android | ios
 ```
 Add camera permission strings before store submission (iOS `NSCameraUsageDescription`, Android `CAMERA`), used for the live selfie.
 
+## Added: RPACPC, Fast2SMS, public site
+
+- `functions/_shared/rpacpc.ts`: RPACPC KYC adapter (Aadhaar, PAN, GSTIN, Doctor, Nurse, ANM/GNM, Drug Licence). Config-driven because their API reference is not public; PAN request/response shape is from their published page, other endpoints come from `RPACPC_ENDPOINTS`. See SETUP.md section 12.
+- `functions/send-sms`: Supabase Send SMS hook delivering OTPs through Fast2SMS DLT route. See SETUP.md section 13.
+- Public pages under `src/app/features/public/` (home, about, offer, how it works, privacy, terms). Legal text is a draft for counsel.
+
 ## What is built
 
 | Area | Where |

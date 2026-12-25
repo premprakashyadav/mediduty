@@ -17,7 +17,12 @@ const practitionerHome = () =>
   import('./features/home/practitioner-home.page').then((m) => m.PractitionerHomePage);
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'app' },
+  { path: '', pathMatch: 'full', loadComponent: () => import('./features/public/home.page').then((m) => m.HomePublicPage) },
+  { path: 'about', loadComponent: () => import('./features/public/info.pages').then((m) => m.AboutPage) },
+  { path: 'what-we-offer', loadComponent: () => import('./features/public/info.pages').then((m) => m.OfferPage) },
+  { path: 'how-it-works', loadComponent: () => import('./features/public/info.pages').then((m) => m.HowItWorksPage) },
+  { path: 'privacy', loadComponent: () => import('./features/public/legal.pages').then((m) => m.PrivacyPage) },
+  { path: 'terms', loadComponent: () => import('./features/public/legal.pages').then((m) => m.TermsPage) },
 
   {
     path: 'auth',

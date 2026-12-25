@@ -14,6 +14,9 @@
 
 export type CouncilRole = 'DOCTOR' | 'NURSE' | 'PHARMACIST';
 
+/** Which register to query. Derived from the council the user picked (see councilKind in rpacpc.ts). */
+export type CouncilKind = 'DOCTOR' | 'NURSE' | 'ANM_GNM' | 'DRUG_LICENSE';
+
 export interface CouncilCheckInput {
   role: CouncilRole;
   council: string;
@@ -43,7 +46,9 @@ export interface KycProvider {
   digilockerPull(input: { fullName: string; documentType: string }): Promise<{ found: boolean; providerRef: string }>;
 }
 
-export class ProviderConfigError extends Error {}
+import { ProviderConfigError } from './kyc-errors.ts';
+import { RpacpcProvider } from './rpacpc.ts';
+export { ProviderConfigError };
 
 // ------------------------------------------------------------------ mock
 // Deterministic fake used for local development and demos ONLY. It is refused unless explicitly enabled,
@@ -88,7 +93,8 @@ export function getProviders(): KycProvider {
     }
     return mockProvider;
   }
-  // Add real adapters here, e.g.  if (name === 'surepass') return new SurepassProvider(Deno.env.get('SUREPASS_TOKEN')!);
+  if (name === 'rpacpc') return RpacpcProvider.fromEnv();
+  // Add other adapters here, e.g.  if (name === 'surepass') return new SurepassProvider(...);
   throw new ProviderConfigError(
     `KYC provider "${name ?? ''}" is not configured. Implement a KycProvider in _shared/providers.ts and set KYC_PROVIDER.`,
   );

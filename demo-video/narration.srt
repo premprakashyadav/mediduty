@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:12,539
+MediDuty is a marketplace where hospitals find verified doctors, nurses, pharmacists and ward staff for locum shifts. Payment is held in escrow and released after the shift.
+
+2
+00:00:12,739 --> 00:00:17,539
+Here is a walkthrough of MediDuty, role by role.
+
+3
+00:00:17,739 --> 00:00:30,713
+Every shift follows the same six steps: the hospital posts it, funds it, a verified professional accepts, checks in, the hospital confirms checkout, and the payout is released.
+
+4
+00:00:30,913 --> 00:00:45,191
+Each side sees only its own money. Practitioners see what they will receive. Hospitals see one all-inclusive rate. Only the platform admin sees the full breakdown, and the database enforces that.
+
+5
+00:00:45,391 --> 00:00:53,583
+Everyone starts the same way: register once, choose your role, and follow the checklist for that role.
+
+6
+00:00:53,783 --> 00:01:00,235
+Practitioners can be doctors, nurses, pharmacists, or ward boys and general duty assistants.
+
+7
+00:01:00,435 --> 00:01:09,061
+A doctor completes five checks, including council registration and identity. Shifts unlock only when every item is verified.
+
+8
+00:01:09,261 --> 00:01:14,843
+A nurse completes four checks. ANM and GNM registrations are supported.
+
+9
+00:01:15,043 --> 00:01:22,365
+A pharmacist completes four checks, and can also use the drug licence or DigiLocker option.
+
+10
+00:01:22,565 --> 00:01:29,017
+Ward boys and GDAs submit different documents: police clearance and an emergency contact.
+
+11
+00:01:29,217 --> 00:01:42,191
+Once verified, a practitioner browses open shifts for their role, sees the payout before accepting, accepts, checks in on arrival, and shows a six-digit code at the end.
+
+12
+00:01:42,391 --> 00:01:51,452
+On the Payments tab, practitioners save a UPI ID or bank account, track every shift's status, and download receipts.
+
+13
+00:01:51,652 --> 00:01:57,670
+Now the hospital side: onboard, post, fund, run the shift, and pay.
+
+14
+00:01:57,870 --> 00:02:07,800
+Before posting, a hospital completes four organisation checks: establishment registration, G S T I N, PAN, and an authorised signatory letter.
+
+15
+00:02:08,000 --> 00:02:20,104
+The hospital tops up its wallet, posts a shift with one all-inclusive rate, and funds it. Funding moves the money into escrow and publishes the shift.
+
+16
+00:02:20,304 --> 00:02:31,974
+During the shift, the hospital sees active and past shifts. At the end it enters the practitioner's arrival code to confirm checkout and release payment.
+
+17
+00:02:32,174 --> 00:02:38,626
+The billing tab shows the wallet, every transaction, and downloadable statements and receipts.
+
+18
+00:02:38,826 --> 00:02:43,626
+The platform admin verifies, moderates and settles.
+
+19
+00:02:43,826 --> 00:02:51,148
+The admin reviews submitted credentials, sees verification results, and approves or rejects with a reason.
+
+20
+00:02:51,348 --> 00:02:59,974
+The admin can search users, inspect their history, and suspend or blacklist an account with a mandatory reason.
+
+21
+00:03:00,174 --> 00:03:07,930
+Finance shows platform money and disputes, and every admin action is recorded in the audit log.
+
+22
+00:03:08,130 --> 00:03:16,322
+As a shift progresses, each audience sees its own payment status labels, from funded to paid out.
+
+23
+00:03:16,522 --> 00:03:26,017
+That is MediDuty: verified people, protected money, and a clear record of every step. Visit the website to get started.
