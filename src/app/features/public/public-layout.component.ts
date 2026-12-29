@@ -79,6 +79,12 @@ import { ThemeService } from '../../core/theme.service';
       .pl-foot-grid a, .pl-foot-grid span, .pl-foot-grid p { color: var(--md-muted); text-decoration: none; margin: 0; }
       .pl-foot-grid a:hover { color: var(--md-primary); }
       .pl-copy { color: var(--md-muted); font-size: 0.8rem; margin: 28px 0 0; }
+      /* Phones: nav drops to its own row so brand + actions stay on one line. */
+      @media (max-width: 640px) {
+        .pl-header { gap: 8px 16px; }
+        .pl-header nav { order: 3; flex-basis: 100%; gap: 16px; }
+        .pl-actions { margin-left: auto; }
+      }
     `,
   ],
 })

@@ -53,7 +53,7 @@ import { ShiftCardComponent } from '../../shared/shift-card.component';
       </div>
 
       <h2 class="md-section-title">Latest ledger entries <a routerLink="/app/shifts" style="font-size: 0.8rem; margin-left: 8px">View all</a></h2>
-      <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr))">
+      <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr))">
         @for (s of recent(); track s.id) {
           <app-shift-card [shift]="s" />
         }

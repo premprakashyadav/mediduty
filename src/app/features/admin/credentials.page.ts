@@ -20,7 +20,7 @@ import { UiService } from '../../shared/ui.service';
       @else if (error()) { <p class="md-error" role="alert">{{ error() }}</p> }
       @else if (!items().length) { <div class="md-card">The queue is empty.</div> }
       @else {
-        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr))">
+        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr))">
           @for (c of items(); track c.id) {
             <article class="md-card">
               <strong>{{ c.full_name }}</strong> <span class="muted">· {{ roles[c.role] }}</span>

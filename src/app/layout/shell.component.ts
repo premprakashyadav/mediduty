@@ -188,6 +188,24 @@ interface NavItem {
           display: none;
         }
       }
+      /* Six tabs do not fit on a phone: scroll horizontally instead of squeezing labels. */
+      .bottom-bar ion-tab-bar {
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .bottom-bar ion-tab-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .bottom-bar ion-tab-button {
+        flex: 0 0 auto;
+        min-width: 76px;
+      }
+      /* Very narrow screens: icon-only tabs keep the bar compact. */
+      @media (max-width: 400px) {
+        .bottom-bar ion-tab-button ion-label {
+          display: none;
+        }
+      }
     `,
   ],
 })

@@ -142,10 +142,10 @@ const PAGE = 20;
   styles: [
     `.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;align-items:center;margin-bottom:12px}
      .muted{color:var(--md-muted);font-size:.8rem}.user{border-bottom:1px solid var(--md-border);padding:10px 0}.user:last-child{border:0}
-     .line{display:flex;justify-content:space-between;gap:12px;cursor:pointer}.badges{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start}
+     .line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;cursor:pointer}.badges{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start}
      .detail{padding:12px 0 4px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}h3{font-size:.9rem;margin:12px 0 4px}
      .actions{margin-top:12px}.panel{margin-top:12px}.panel ion-select,.panel ion-textarea{margin-bottom:12px}
-     .pager{display:flex;justify-content:space-between;align-items:center;margin-top:12px}`,
+     .pager{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:12px}`,
   ],
 })
 export class AdminUsersPage implements OnInit, OnDestroy {

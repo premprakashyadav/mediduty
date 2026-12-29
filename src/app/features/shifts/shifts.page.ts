@@ -27,7 +27,7 @@ import { ShiftCardComponent } from '../../shared/shift-card.component';
       } @else if (!shifts().length) {
         <div class="md-card">No shifts yet.</div>
       } @else {
-        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))">
+        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr))">
           @for (s of shifts(); track s.id) {
             <app-shift-card [shift]="s" />
           }

@@ -42,7 +42,7 @@ import { VerificationBannerComponent } from '../../shared/verification-banner.co
       } @else if (!recent().length) {
         <div class="md-card">No shifts posted yet.</div>
       } @else {
-        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))">
+        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr))">
           @for (s of recent(); track s.id) {
             <app-shift-card [shift]="s" />
           }

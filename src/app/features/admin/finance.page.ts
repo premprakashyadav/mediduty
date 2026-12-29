@@ -53,7 +53,7 @@ import { UiService } from '../../shared/ui.service';
         } @empty { <div class="md-card">No open disputes.</div> }
 
         <h2 class="md-section-title">Ledger</h2>
-        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr))">
+        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr))">
           @for (s of recent(); track s.id) { <app-shift-card [shift]="wrap(s)" /> }
         </div>
       }

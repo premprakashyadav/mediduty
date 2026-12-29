@@ -34,7 +34,7 @@ type Tab = 'upcoming' | 'past';
       } @else if (!visible().length) {
         <div class="md-card" style="margin-top:12px">Nothing here yet.</div>
       } @else {
-        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); margin-top:12px">
+        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin-top:12px">
           @for (s of visible(); track s.id) {
             <article class="md-card">
               <header>
@@ -86,8 +86,8 @@ type Tab = 'upcoming' | 'past';
     </div>
   `,
   styles: [
-    `header{display:flex;justify-content:space-between;gap:12px}.muted{color:var(--md-muted);font-size:.8rem}
-     .row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px}.amt{font-size:1.4rem;font-weight:700}
+    `header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.muted{color:var(--md-muted);font-size:.8rem}
+     .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;margin-top:12px}.amt{font-size:1.4rem;font-weight:700}
      .code{margin-top:12px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--md-primary) 10%,transparent);text-align:center}
      .digits{font-size:2rem;font-weight:800;letter-spacing:.3em;font-variant-numeric:tabular-nums}
      .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}`,

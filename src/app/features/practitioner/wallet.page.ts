@@ -87,7 +87,7 @@ import { UiService } from '../../shared/ui.service';
     </div>
   `,
   styles: [
-    `.muted{color:var(--md-muted);font-size:.8rem}.item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--md-border)}
+    `.muted{color:var(--md-muted);font-size:.8rem}.item{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--md-border)}
      .item:last-child{border-bottom:0}.right{text-align:right}.amt{font-weight:700}ion-input{margin-bottom:8px}`,
   ],
 })

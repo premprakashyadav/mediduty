@@ -30,7 +30,7 @@ import { VerificationBannerComponent } from '../../shared/verification-banner.co
           No open shifts right now. We will notify you as soon as a hospital posts one that matches your role.
         </div>
       } @else {
-        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))">
+        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr))">
           @for (s of shifts(); track s.id) {
             <article class="md-card">
               <strong>{{ s.hospital_name }}</strong>
@@ -53,7 +53,7 @@ import { VerificationBannerComponent } from '../../shared/verification-banner.co
   `,
   styles: [
     `.muted{color:var(--md-muted);font-size:.8rem}.amt{font-size:1.4rem;font-weight:700}
-     .row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px}.notes{margin:8px 0 0;font-size:.85rem}`,
+     .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;margin-top:12px}.notes{margin:8px 0 0;font-size:.85rem}`,
   ],
 })
 export class OpenShiftsPage implements OnInit, OnDestroy {

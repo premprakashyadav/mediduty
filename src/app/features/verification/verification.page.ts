@@ -119,6 +119,7 @@ const STATUS_META: Record<CredentialStatus | 'NONE', { label: string; tone: Tone
       }
       .top {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         gap: 12px;
         align-items: flex-start;

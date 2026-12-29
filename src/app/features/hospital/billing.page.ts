@@ -85,7 +85,7 @@ const KIND_LABEL: Record<WalletTx['kind'], string> = { TOPUP: 'Wallet top-up', E
   `,
   styles: [
     `.topup{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.topup ion-input,.topup ion-select{flex:1;min-width:200px}
-     .item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--md-border)}.item:last-child{border-bottom:0}
+     .item{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--md-border)}.item:last-child{border-bottom:0}
      .muted{color:var(--md-muted);font-size:.8rem}.right{text-align:right;font-variant-numeric:tabular-nums}.neg{color:var(--md-danger)}`,
   ],
 })

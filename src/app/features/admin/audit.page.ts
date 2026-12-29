@@ -29,7 +29,7 @@ import { errorMessage } from '../../core/validators';
       }
     </div>
   `,
-  styles: [`.item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--md-border)}.item:last-child{border:0}.muted{color:var(--md-muted);font-size:.8rem}`],
+  styles: [`.item{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--md-border)}.item:last-child{border:0}.muted{color:var(--md-muted);font-size:.8rem}`],
 })
 export class AdminAuditPage implements OnInit, OnDestroy {
   private readonly api = inject(AdminService);

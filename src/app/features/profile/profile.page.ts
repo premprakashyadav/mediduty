@@ -107,7 +107,7 @@ import { UiService } from '../../shared/ui.service';
   `,
   styles: [
     `.muted{color:var(--md-muted);font-size:.8rem}ion-input{margin-bottom:12px}.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.inline ion-input{flex:1;min-width:180px;margin:0}
-     .item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--md-border)}.item:last-child{border:0}.right{text-align:right}
+     .item{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--md-border)}.item:last-child{border:0}.right{text-align:right}
      .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center}.filters ion-select{flex:1;min-width:160px}
      input[type=date]{padding:12px;border-radius:8px;border:1px solid var(--md-border);background:var(--md-card);color:var(--md-text);font:inherit}`,
   ],

@@ -51,7 +51,7 @@ const QUALIFICATIONS: Partial<Record<UserRole, string>> = {
       } @else if (!recent().length) {
         <div class="md-card">No shifts yet. Once you are verified, matching shifts will appear here.</div>
       } @else {
-        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))">
+        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr))">
           @for (s of recent(); track s.id) {
             <app-shift-card [shift]="s" />
           }

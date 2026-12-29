@@ -36,7 +36,7 @@ type Tab = 'active' | 'history';
       @else if (error()) { <p class="md-error" role="alert">{{ error() }}</p> }
       @else if (!visible().length) { <div class="md-card" style="margin-top:12px">Nothing here yet.</div> }
       @else {
-        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); margin-top:12px">
+        <div class="md-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin-top:12px">
           @for (s of visible(); track s.id) {
             <article class="md-card">
               <header>
@@ -84,8 +84,8 @@ type Tab = 'active' | 'history';
     </div>
   `,
   styles: [
-    `.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}header{display:flex;justify-content:space-between;gap:12px}
-     .muted{color:var(--md-muted);font-size:.8rem}.row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;gap:8px}
+    `.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+     .muted{color:var(--md-muted);font-size:.8rem}.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;margin-top:12px;gap:8px}
      .amt{font-size:1.4rem;font-weight:700}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}`,
   ],
 })
