@@ -1,5 +1,5 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonButton, IonInput, IonSelect, IonSelectOption, IonSpinner, IonTextarea } from '@ionic/angular';
 import { AdminService } from '../../core/admin.service';
@@ -7,8 +7,8 @@ import {
   AccountStatus, AdminShift, AdminUserRow, AuditEntry, Credential, ReliabilityBreakdown, ROLE_LABEL, SuspensionDuration, UserRole,
   VerificationStatus,
 } from '../../core/models';
+import { NotificationService } from '../../core/notifications.service';
 import { OperationsService } from '../../core/operations.service';
-import { ShiftService } from '../../core/shift.service';
 import { errorMessage } from '../../core/validators';
 import { StatusBadgeComponent } from '../../shared/status-badge.component';
 import { UiService } from '../../shared/ui.service';
@@ -148,11 +148,12 @@ const PAGE = 20;
      .pager{display:flex;justify-content:space-between;align-items:center;margin-top:12px}`,
   ],
 })
-export class AdminUsersPage implements OnInit {
+export class AdminUsersPage implements OnInit, OnDestroy {
   private readonly api = inject(AdminService);
-  private readonly shiftsApi = inject(ShiftService);
   private readonly ops = inject(OperationsService);
   private readonly ui = inject(UiService);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
 
   protected readonly PAGE = PAGE;
   protected readonly roleLabel = ROLE_LABEL;
@@ -180,7 +181,14 @@ export class AdminUsersPage implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    // Admins receive no notifications — refresh the list when the app resumes.
+    this.offLive = this.notes.onLiveData([], () => void this.load(true));
   }
+
+  ngOnDestroy(): void {
+    this.offLive?.();
+  }
+
   protected reload(): void {
     this.offset.set(0);
     void this.load();
@@ -190,10 +198,12 @@ export class AdminUsersPage implements OnInit {
     void this.load();
   }
 
-  private async load(): Promise<void> {
-    this.loading.set(true);
+  private async load(silent = false): Promise<void> {
+    if (!silent) {
+      this.loading.set(true);
+      this.selected.set(null);
+    }
     this.error.set('');
-    this.selected.set(null);
     try {
       const rows = await this.api.listUsers({ search: this.search, role: this.role, accountStatus: this.status, verification: this.verification, limit: PAGE, offset: this.offset() });
       this.users.set(rows);
@@ -215,12 +225,12 @@ export class AdminUsersPage implements OnInit {
       const [creds, rel, shifts, audit] = await Promise.all([
         this.api.userCredentials(u.id),
         this.ops.reliability(u.id),
-        this.shiftsApi.listForCurrentUser(500),
+        this.api.shiftsForUser(u.id),
         this.api.auditLog({ targetId: u.id, limit: 30 }),
       ]);
       this.creds.set(creds);
       this.rel.set(rel);
-      this.userShifts.set(shifts.filter((s): s is AdminShift & { kind: 'admin' } => s.kind === 'admin' && (s.hospital_id === u.id || s.practitioner_id === u.id)));
+      this.userShifts.set(shifts);
       this.audit.set(audit);
     } catch (e) {
       await this.ui.toast(errorMessage(e), 'danger');

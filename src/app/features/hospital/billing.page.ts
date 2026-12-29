@@ -1,10 +1,11 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { IonButton, IonInput, IonSelect, IonSelectOption, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 import { hospitalStatementHtml, openDocument } from '../../core/documents';
 import { HospitalShift, WalletTx } from '../../core/models';
+import { LIVE_DATA_KINDS, NotificationService } from '../../core/notifications.service';
 import { WalletService } from '../../core/operations.service';
 import { HOSPITAL_PAYMENT_META } from '../../core/payment-status';
 import { ShiftService } from '../../core/shift.service';
@@ -88,12 +89,15 @@ const KIND_LABEL: Record<WalletTx['kind'], string> = { TOPUP: 'Wallet top-up', E
      .muted{color:var(--md-muted);font-size:.8rem}.right{text-align:right;font-variant-numeric:tabular-nums}.neg{color:var(--md-danger)}`,
   ],
 })
-export class BillingPage implements OnInit {
+export class BillingPage implements OnInit, OnDestroy {
   private readonly wallet = inject(WalletService);
   private readonly shiftsApi = inject(ShiftService);
   private readonly auth = inject(AuthService);
   private readonly ui = inject(UiService);
   private readonly fb = inject(FormBuilder);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
+  private destroyed = false;
 
   protected readonly meta = HOSPITAL_PAYMENT_META;
   protected readonly kind = KIND_LABEL;
@@ -123,6 +127,12 @@ export class BillingPage implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    this.offLive = this.notes.onLiveData(LIVE_DATA_KINDS, () => void this.load(false));
+  }
+
+  ngOnDestroy(): void {
+    this.destroyed = true;
+    this.offLive?.();
   }
 
   protected statement(): void {
@@ -171,6 +181,7 @@ export class BillingPage implements OnInit {
     const before = this.balance();
     for (let i = 0; i < 10; i++) {
       await new Promise((r) => setTimeout(r, 2000));
+      if (this.destroyed) return;
       await this.load(false);
       if (this.balance() !== before) return;
     }

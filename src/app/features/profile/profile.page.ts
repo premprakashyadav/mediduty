@@ -1,11 +1,12 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { IonButton, IonInput, IonSelect, IonSelectOption, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 import { hospitalShiftReceiptHtml, openDocument, practitionerReceiptHtml } from '../../core/documents';
 import { Credential, HospitalShift, PractitionerShift, ReliabilityBreakdown, ROLE_LABEL, ShiftStatus, ShiftView } from '../../core/models';
+import { LIVE_DATA_KINDS, NotificationService } from '../../core/notifications.service';
 import { OperationsService } from '../../core/operations.service';
 import { SHIFT_STATUS_META } from '../../core/payment-status';
 import { ShiftService } from '../../core/shift.service';
@@ -111,7 +112,7 @@ import { UiService } from '../../shared/ui.service';
      input[type=date]{padding:12px;border-radius:8px;border:1px solid var(--md-border);background:var(--md-card);color:var(--md-text);font:inherit}`,
   ],
 })
-export class ProfilePage implements OnInit {
+export class ProfilePage implements OnInit, OnDestroy {
   protected readonly auth = inject(AuthService);
   private readonly sb = inject(SupabaseService).client;
   private readonly fb = inject(FormBuilder);
@@ -119,6 +120,8 @@ export class ProfilePage implements OnInit {
   private readonly shiftsApi = inject(ShiftService);
   private readonly ops = inject(OperationsService);
   private readonly verification = inject(VerificationService);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
 
   protected readonly roles = ROLE_LABEL;
   protected readonly meta = SHIFT_STATUS_META;
@@ -166,6 +169,15 @@ export class ProfilePage implements OnInit {
       this.form.reset({ full_name: p.full_name, city: p.city ?? '', address: p.address ?? '', radius: p.availability_radius_km, specialties: (p.specialties ?? []).join(', ') });
     }
     if (this.auth.role() === 'ADMIN') return void this.loading.set(false);
+    await this.loadData();
+    this.offLive = this.notes.onLiveData(LIVE_DATA_KINDS, () => void this.loadData());
+  }
+
+  ngOnDestroy(): void {
+    this.offLive?.();
+  }
+
+  private async loadData(): Promise<void> {
     try {
       const [c, r, s] = await Promise.all([
         this.verification.listMine(),

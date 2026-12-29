@@ -1,8 +1,9 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { IonButton, IonSpinner } from '@ionic/angular';
 import { AdminService } from '../../core/admin.service';
 import { AdminShift } from '../../core/models';
+import { NotificationService } from '../../core/notifications.service';
 import { WalletService } from '../../core/operations.service';
 import { ShiftService } from '../../core/shift.service';
 import { errorMessage } from '../../core/validators';
@@ -60,11 +61,13 @@ import { UiService } from '../../shared/ui.service';
   `,
   styles: [`.row{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;align-items:center;flex-wrap:wrap}.muted{color:var(--md-muted);font-size:.8rem}.btns{display:flex;gap:8px;flex-wrap:wrap}`],
 })
-export class AdminFinancePage implements OnInit {
+export class AdminFinancePage implements OnInit, OnDestroy {
   private readonly shiftsApi = inject(ShiftService);
   private readonly api = inject(AdminService);
   private readonly wallet = inject(WalletService);
   private readonly ui = inject(UiService);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
 
   protected readonly all = signal<AdminShift[]>([]);
   protected readonly loading = signal(true);
@@ -83,6 +86,12 @@ export class AdminFinancePage implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    // Admins receive no notifications — refresh when the app resumes.
+    this.offLive = this.notes.onLiveData([], () => void this.load(true));
+  }
+
+  ngOnDestroy(): void {
+    this.offLive?.();
   }
 
   protected async retry(s: AdminShift): Promise<void> {
@@ -116,7 +125,8 @@ export class AdminFinancePage implements OnInit {
     }
   }
 
-  private async load(): Promise<void> {
+  private async load(silent = false): Promise<void> {
+    if (!silent) this.loading.set(true);
     try {
       const rows = await this.shiftsApi.listForCurrentUser(500);
       this.all.set(rows.filter((r): r is AdminShift & { kind: 'admin' } => r.kind === 'admin'));

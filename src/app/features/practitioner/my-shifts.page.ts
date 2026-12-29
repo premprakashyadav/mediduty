@@ -1,7 +1,8 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { IonButton, IonRefresher, IonRefresherContent, IonSegment, IonSegmentButton, IonLabel, IonSpinner } from '@ionic/angular';
 import { PractitionerShift, ROLE_LABEL } from '../../core/models';
+import { LIVE_DATA_KINDS, NotificationService } from '../../core/notifications.service';
 import { OperationsService, WalletService } from '../../core/operations.service';
 import { PRACTITIONER_PAYMENT_META, SHIFT_STATUS_META } from '../../core/payment-status';
 import { ShiftService } from '../../core/shift.service';
@@ -92,11 +93,13 @@ type Tab = 'upcoming' | 'past';
      .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}`,
   ],
 })
-export class MyShiftsPage implements OnInit {
+export class MyShiftsPage implements OnInit, OnDestroy {
   private readonly shiftsApi = inject(ShiftService);
   private readonly ops = inject(OperationsService);
   private readonly ui = inject(UiService);
   private readonly wallet = inject(WalletService);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
 
   protected readonly shiftMeta = SHIFT_STATUS_META;
   protected readonly payMeta = PRACTITIONER_PAYMENT_META;
@@ -115,6 +118,11 @@ export class MyShiftsPage implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    this.offLive = this.notes.onLiveData(LIVE_DATA_KINDS, () => void this.load(false));
+  }
+
+  ngOnDestroy(): void {
+    this.offLive?.();
   }
 
   protected async refresh(ev: CustomEvent): Promise<void> {

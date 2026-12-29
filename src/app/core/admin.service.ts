@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { callRpc } from './edge';
 import {
-  AccountStatus, AdminUserRow, AuditEntry, Credential, CredentialQueueItem, SuspensionDuration, UserRole,
+  AccountStatus, AdminShift, AdminUserRow, AuditEntry, Credential, CredentialQueueItem, SuspensionDuration, UserRole,
   VerificationStatus,
 } from './models';
 import { SupabaseService } from './supabase.service';
@@ -62,6 +62,18 @@ export class AdminService {
   }
   retryPayout(shift: string) {
     return callRpc(this.sb, 'request_payout_retry', { p_shift: shift });
+  }
+
+  /** Shifts where the user is the hospital or the practitioner — filtered in the DB, not client-side. */
+  async shiftsForUser(userId: string, limit = 50): Promise<AdminShift[]> {
+    const { data, error } = await this.sb
+      .from('v_admin_shifts')
+      .select('*')
+      .or(`hospital_id.eq.${userId},practitioner_id.eq.${userId}`)
+      .order('starts_at', { ascending: false })
+      .limit(limit);
+    if (error) throw new Error(error.message);
+    return (data ?? []) as AdminShift[];
   }
 
   async auditLog(opts: { targetId?: string; limit?: number } = {}): Promise<AuditEntry[]> {

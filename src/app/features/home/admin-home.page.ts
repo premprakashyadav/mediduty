@@ -1,7 +1,8 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AdminShift, ShiftView } from '../../core/models';
+import { NotificationService } from '../../core/notifications.service';
 import { ShiftService } from '../../core/shift.service';
 import { errorMessage } from '../../core/validators';
 import { ShiftCardComponent } from '../../shared/shift-card.component';
@@ -60,8 +61,10 @@ import { ShiftCardComponent } from '../../shared/shift-card.component';
     </div>
   `,
 })
-export class AdminHomePage implements OnInit {
+export class AdminHomePage implements OnInit, OnDestroy {
   private readonly shiftsApi = inject(ShiftService);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
 
   private readonly all = signal<AdminShift[]>([]);
   protected readonly pending = signal(0);
@@ -87,10 +90,23 @@ export class AdminHomePage implements OnInit {
   );
 
   ngOnInit(): void {
-    this.shiftsApi
-      .listForCurrentUser(500)
-      .then((rows) => this.all.set(rows.filter((r): r is ShiftView & { kind: 'admin' } => r.kind === 'admin')))
-      .catch((e) => this.error.set(errorMessage(e)));
+    void this.load();
+    // Admins receive no notifications — refresh when the app resumes instead.
+    this.offLive = this.notes.onLiveData([], () => void this.load());
+  }
+
+  ngOnDestroy(): void {
+    this.offLive?.();
+  }
+
+  private async load(): Promise<void> {
+    try {
+      const rows = await this.shiftsApi.listForCurrentUser(500);
+      this.all.set(rows.filter((r): r is ShiftView & { kind: 'admin' } => r.kind === 'admin'));
+      this.error.set('');
+    } catch (e) {
+      this.error.set(errorMessage(e));
+    }
     this.shiftsApi
       .pendingCredentialCount()
       .then((n) => this.pending.set(n))

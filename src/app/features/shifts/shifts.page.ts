@@ -1,7 +1,8 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { IonRefresher, IonRefresherContent, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 import { ShiftView } from '../../core/models';
+import { LIVE_DATA_KINDS, NotificationService } from '../../core/notifications.service';
 import { ShiftService } from '../../core/shift.service';
 import { errorMessage } from '../../core/validators';
 import { ShiftCardComponent } from '../../shared/shift-card.component';
@@ -35,9 +36,11 @@ import { ShiftCardComponent } from '../../shared/shift-card.component';
     </div>
   `,
 })
-export class ShiftsPage implements OnInit {
+export class ShiftsPage implements OnInit, OnDestroy {
   private readonly shiftsApi = inject(ShiftService);
   private readonly auth = inject(AuthService);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
 
   protected readonly shifts = signal<ShiftView[]>([]);
   protected readonly loading = signal(true);
@@ -58,6 +61,11 @@ export class ShiftsPage implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    this.offLive = this.notes.onLiveData(LIVE_DATA_KINDS, () => void this.load(false));
+  }
+
+  ngOnDestroy(): void {
+    this.offLive?.();
   }
 
   protected async refresh(ev: CustomEvent): Promise<void> {

@@ -1,8 +1,9 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { IonSpinner } from '@ionic/angular';
 import { AdminService } from '../../core/admin.service';
 import { AuditEntry } from '../../core/models';
+import { NotificationService } from '../../core/notifications.service';
 import { errorMessage } from '../../core/validators';
 
 @Component({
@@ -30,12 +31,26 @@ import { errorMessage } from '../../core/validators';
   `,
   styles: [`.item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--md-border)}.item:last-child{border:0}.muted{color:var(--md-muted);font-size:.8rem}`],
 })
-export class AdminAuditPage implements OnInit {
+export class AdminAuditPage implements OnInit, OnDestroy {
   private readonly api = inject(AdminService);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
   protected readonly rows = signal<AuditEntry[]>([]);
   protected readonly loading = signal(true);
   protected readonly error = signal('');
-  async ngOnInit(): Promise<void> {
+
+  ngOnInit(): void {
+    void this.load();
+    // Admins receive no notifications — refresh when the app resumes.
+    this.offLive = this.notes.onLiveData([], () => void this.load(true));
+  }
+
+  ngOnDestroy(): void {
+    this.offLive?.();
+  }
+
+  private async load(silent = false): Promise<void> {
+    if (!silent) this.loading.set(true);
     try {
       this.rows.set(await this.api.auditLog({ limit: 200 }));
     } catch (e) {

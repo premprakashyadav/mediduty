@@ -1,10 +1,11 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonButton, IonLabel, IonRefresher, IonRefresherContent, IonSegment, IonSegmentButton, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 import { hospitalShiftReceiptHtml, openDocument } from '../../core/documents';
 import { HospitalShift, ROLE_LABEL } from '../../core/models';
+import { LIVE_DATA_KINDS, NotificationService } from '../../core/notifications.service';
 import { OperationsService } from '../../core/operations.service';
 import { HOSPITAL_PAYMENT_META, SHIFT_STATUS_META } from '../../core/payment-status';
 import { ShiftService } from '../../core/shift.service';
@@ -88,11 +89,13 @@ type Tab = 'active' | 'history';
      .amt{font-size:1.4rem;font-weight:700}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}`,
   ],
 })
-export class HospitalShiftsPage implements OnInit {
+export class HospitalShiftsPage implements OnInit, OnDestroy {
   private readonly shiftsApi = inject(ShiftService);
   private readonly ops = inject(OperationsService);
   private readonly ui = inject(UiService);
   private readonly auth = inject(AuthService);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
 
   protected readonly roles = ROLE_LABEL;
   protected readonly shiftMeta = SHIFT_STATUS_META;
@@ -111,7 +114,13 @@ export class HospitalShiftsPage implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    this.offLive = this.notes.onLiveData(LIVE_DATA_KINDS, () => void this.load(false));
   }
+
+  ngOnDestroy(): void {
+    this.offLive?.();
+  }
+
   protected async refresh(ev: CustomEvent): Promise<void> {
     await this.load(false);
     (ev.target as HTMLIonRefresherElement).complete();

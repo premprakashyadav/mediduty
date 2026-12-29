@@ -1,8 +1,9 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { IonButton, IonSpinner } from '@ionic/angular';
 import { AdminService } from '../../core/admin.service';
 import { CredentialQueueItem, ROLE_LABEL } from '../../core/models';
+import { NotificationService } from '../../core/notifications.service';
 import { errorMessage } from '../../core/validators';
 import { StatusBadgeComponent } from '../../shared/status-badge.component';
 import { UiService } from '../../shared/ui.service';
@@ -41,9 +42,11 @@ import { UiService } from '../../shared/ui.service';
   `,
   styles: [`.muted{color:var(--md-muted);font-size:.8rem}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}`],
 })
-export class AdminCredentialsPage implements OnInit {
+export class AdminCredentialsPage implements OnInit, OnDestroy {
   private readonly api = inject(AdminService);
   private readonly ui = inject(UiService);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
   protected readonly roles = ROLE_LABEL;
   protected readonly items = signal<CredentialQueueItem[]>([]);
   protected readonly loading = signal(true);
@@ -51,6 +54,12 @@ export class AdminCredentialsPage implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    // Admins receive no notifications — refresh the queue when the app resumes.
+    this.offLive = this.notes.onLiveData([], () => void this.load(true));
+  }
+
+  ngOnDestroy(): void {
+    this.offLive?.();
   }
 
   protected async view(path: string): Promise<void> {
@@ -79,8 +88,8 @@ export class AdminCredentialsPage implements OnInit {
     }
   }
 
-  private async load(): Promise<void> {
-    this.loading.set(true);
+  private async load(silent = false): Promise<void> {
+    if (!silent) this.loading.set(true);
     try {
       this.items.set(await this.api.credentialQueue());
     } catch (e) {

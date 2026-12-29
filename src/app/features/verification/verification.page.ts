@@ -1,8 +1,9 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { IonButton, IonInput, IonSelect, IonSelectOption, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 import { Credential, CredentialKind, CredentialStatus, UserRole } from '../../core/models';
+import { NotificationService } from '../../core/notifications.service';
 import { Tone } from '../../core/payment-status';
 import { errorMessage } from '../../core/validators';
 import { REQUIREMENTS, councilOptions } from '../../core/verification/requirements';
@@ -140,9 +141,11 @@ const STATUS_META: Record<CredentialStatus | 'NONE', { label: string; tone: Tone
     `,
   ],
 })
-export class VerificationPage implements OnInit {
+export class VerificationPage implements OnInit, OnDestroy {
   private readonly auth = inject(AuthService);
   private readonly api = inject(VerificationService);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
 
   protected readonly native = Capacitor.isNativePlatform();
   protected readonly credentials = signal<Credential[]>([]);
@@ -173,6 +176,16 @@ export class VerificationPage implements OnInit {
 
   ngOnInit(): void {
     void this.reload();
+    // Credential reviews do not notify the user — refresh on resume so an
+    // admin's decision (and the recomputed verification_status) shows up.
+    this.offLive = this.notes.onLiveData([], () => {
+      void this.reload();
+      void this.auth.loadProfile();
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.offLive?.();
   }
 
   protected metaFor(s?: CredentialStatus) {

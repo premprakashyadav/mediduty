@@ -1,7 +1,8 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { AuthService } from '../../core/auth.service';
 import { PractitionerShift, ROLE_LABEL, ShiftView, UserRole } from '../../core/models';
+import { LIVE_DATA_KINDS, NotificationService } from '../../core/notifications.service';
 import { ShiftService } from '../../core/shift.service';
 import { errorMessage } from '../../core/validators';
 import { ShiftCardComponent } from '../../shared/shift-card.component';
@@ -59,9 +60,11 @@ const QUALIFICATIONS: Partial<Record<UserRole, string>> = {
     </div>
   `,
 })
-export class PractitionerHomePage implements OnInit {
+export class PractitionerHomePage implements OnInit, OnDestroy {
   private readonly auth = inject(AuthService);
   private readonly shiftsApi = inject(ShiftService);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
 
   private readonly all = signal<PractitionerShift[]>([]);
   protected readonly error = signal('');
@@ -86,9 +89,21 @@ export class PractitionerHomePage implements OnInit {
   );
 
   ngOnInit(): void {
-    this.shiftsApi
-      .listForCurrentUser(50)
-      .then((rows) => this.all.set(rows.filter((r): r is ShiftView & { kind: 'practitioner' } => r.kind === 'practitioner')))
-      .catch((e) => this.error.set(errorMessage(e)));
+    void this.load();
+    this.offLive = this.notes.onLiveData(LIVE_DATA_KINDS, () => void this.load());
+  }
+
+  ngOnDestroy(): void {
+    this.offLive?.();
+  }
+
+  private async load(): Promise<void> {
+    try {
+      const rows = await this.shiftsApi.listForCurrentUser(50);
+      this.all.set(rows.filter((r): r is ShiftView & { kind: 'practitioner' } => r.kind === 'practitioner'));
+      this.error.set('');
+    } catch (e) {
+      this.error.set(errorMessage(e));
+    }
   }
 }

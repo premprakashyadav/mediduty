@@ -1,9 +1,10 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonButton, IonRefresher, IonRefresherContent, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 import { OpenShift, ROLE_LABEL } from '../../core/models';
+import { LIVE_DATA_KINDS, NotificationService } from '../../core/notifications.service';
 import { OperationsService } from '../../core/operations.service';
 import { errorMessage } from '../../core/validators';
 import { UiService } from '../../shared/ui.service';
@@ -55,11 +56,13 @@ import { VerificationBannerComponent } from '../../shared/verification-banner.co
      .row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px}.notes{margin:8px 0 0;font-size:.85rem}`,
   ],
 })
-export class OpenShiftsPage implements OnInit {
+export class OpenShiftsPage implements OnInit, OnDestroy {
   private readonly ops = inject(OperationsService);
   private readonly auth = inject(AuthService);
   private readonly ui = inject(UiService);
   private readonly router = inject(Router);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
 
   protected readonly shifts = signal<OpenShift[]>([]);
   protected readonly loading = signal(true);
@@ -73,6 +76,11 @@ export class OpenShiftsPage implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    this.offLive = this.notes.onLiveData(LIVE_DATA_KINDS, () => void this.load(false));
+  }
+
+  ngOnDestroy(): void {
+    this.offLive?.();
   }
 
   protected async refresh(ev: CustomEvent): Promise<void> {

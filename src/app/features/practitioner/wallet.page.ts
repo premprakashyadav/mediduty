@@ -1,10 +1,11 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { IonButton, IonInput, IonSegment, IonSegmentButton, IonLabel, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 import { openDocument, practitionerReceiptHtml } from '../../core/documents';
 import { PayoutAccount, PractitionerShift } from '../../core/models';
+import { LIVE_DATA_KINDS, NotificationService } from '../../core/notifications.service';
 import { WalletService } from '../../core/operations.service';
 import { PRACTITIONER_PAYMENT_META } from '../../core/payment-status';
 import { ShiftService } from '../../core/shift.service';
@@ -90,12 +91,14 @@ import { UiService } from '../../shared/ui.service';
      .item:last-child{border-bottom:0}.right{text-align:right}.amt{font-weight:700}ion-input{margin-bottom:8px}`,
   ],
 })
-export class PractitionerWalletPage implements OnInit {
+export class PractitionerWalletPage implements OnInit, OnDestroy {
   private readonly wallet = inject(WalletService);
   private readonly shiftsApi = inject(ShiftService);
   private readonly auth = inject(AuthService);
   private readonly ui = inject(UiService);
   private readonly fb = inject(FormBuilder);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
 
   protected readonly meta = PRACTITIONER_PAYMENT_META;
   protected readonly account = signal<PayoutAccount | null>(null);
@@ -123,6 +126,11 @@ export class PractitionerWalletPage implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    this.offLive = this.notes.onLiveData(LIVE_DATA_KINDS, () => void this.load());
+  }
+
+  ngOnDestroy(): void {
+    this.offLive?.();
   }
 
   protected async saveUpi(): Promise<void> {

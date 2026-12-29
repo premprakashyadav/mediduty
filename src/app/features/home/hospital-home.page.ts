@@ -1,7 +1,8 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { AuthService } from '../../core/auth.service';
 import { HospitalShift, ShiftView } from '../../core/models';
+import { LIVE_DATA_KINDS, NotificationService } from '../../core/notifications.service';
 import { ShiftService } from '../../core/shift.service';
 import { errorMessage } from '../../core/validators';
 import { ShiftCardComponent } from '../../shared/shift-card.component';
@@ -50,9 +51,11 @@ import { VerificationBannerComponent } from '../../shared/verification-banner.co
     </div>
   `,
 })
-export class HospitalHomePage implements OnInit {
+export class HospitalHomePage implements OnInit, OnDestroy {
   private readonly auth = inject(AuthService);
   private readonly shiftsApi = inject(ShiftService);
+  private readonly notes = inject(NotificationService);
+  private offLive: (() => void) | null = null;
 
   protected readonly all = signal<HospitalShift[]>([]);
   protected readonly error = signal('');
@@ -71,9 +74,21 @@ export class HospitalHomePage implements OnInit {
   );
 
   ngOnInit(): void {
-    this.shiftsApi
-      .listForCurrentUser(100)
-      .then((rows) => this.all.set(rows.filter((r): r is ShiftView & { kind: 'hospital' } => r.kind === 'hospital')))
-      .catch((e) => this.error.set(errorMessage(e)));
+    void this.load();
+    this.offLive = this.notes.onLiveData(LIVE_DATA_KINDS, () => void this.load());
+  }
+
+  ngOnDestroy(): void {
+    this.offLive?.();
+  }
+
+  private async load(): Promise<void> {
+    try {
+      const rows = await this.shiftsApi.listForCurrentUser(100);
+      this.all.set(rows.filter((r): r is ShiftView & { kind: 'hospital' } => r.kind === 'hospital'));
+      this.error.set('');
+    } catch (e) {
+      this.error.set(errorMessage(e));
+    }
   }
 }
